@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+title: "Wave-6 Sovereign Additive Combinatorics Suite: All-5-Pattern alpha^8 Anisotropic Varieties, Natural-Density Barriers, Exact Integer Flag-Algebra PSD Duals, Mixed Van der Waerden / Cameron-Erdos Structure, and Korsky-Zhi-Rudin Theorems in Zero-Mathlib Lean 4"
+message: "If you use this Lean 4.36.0 formalization, Python oracle, or monograph, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: Donahue
+    given-names: Alexander Stephen
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, Washington, USA"
+    email: "0_0@0thernes.art"
+repository-code: "https://github.com/0thernes/erdos-142-u3-alpha8-flag-psd-barrier-rosa-korsky"
+url: "https://github.com/0thernes/erdos-142-u3-alpha8-flag-psd-barrier-rosa-korsky"
+license: Apache-2.0
+version: "1.0.0"
+date-released: "2026-12-23"
+keywords:
+  - "Erdos Problem 142"
+  - "Lean 4"
+  - "additive combinatorics"
+  - "anisotropic norm varieties"
+  - "natural barriers"
+  - "flag algebras"
+  - "mixed van der Waerden numbers"
+  - "Cameron-Erdos"
+  - "harmonic progressions"
+  - "Balog-Szemeredi-Gowers"
+  - "Rudin squares in arithmetic progressions"

@@ -1,0 +1,72 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Alexander Stephen Donahue
+name: Verify Zero-Mathlib Lean 4.36.0 & Exact-Integer Oracle
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan & pinned Lean 4.36.0 toolchain
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" show
+
+      - name: Build zero-Mathlib Lean 4.36.0 library, Challenge, Solution & VerifyAxioms
+        run: lake build Wave6Crowns Challenge Solution VerifyAxioms
+
+      - name: Audit axioms (VerifyAxioms.lean) and enforce zero README/artifact drift
+        run: |
+          lake env lean VerifyAxioms.lean > /tmp/ci_verify_axioms.txt
+          cat /tmp/ci_verify_axioms.txt
+          diff -u --strip-trailing-cr audit_artifacts/verify_axioms_output.txt /tmp/ci_verify_axioms.txt
+          python3 scripts/check_readme_axioms.py
+
+      - name: Static forbidden-token scan across all Lean proof modules
+        run: |
+          python3 - << 'EOF'
+          import pathlib, re, sys
+          forbidden = re.compile(r'\b(sorry|admit|native_decide|unsafe|partial|maxHeartbeats|maxRecDepth|implemented_by)\b|^\s*axiom\b', re.M)
+          hits = []
+          for f in sorted(pathlib.Path('.').rglob('*.lean')):
+              if '.lake' in f.parts:
+                  continue
+              raw = f.read_text(encoding='utf-8-sig')
+              no_blk = re.sub(r'/-.*?-/', '', raw, flags=re.S)
+              no_cmt = re.sub(r'--.*', '', no_blk)
+              for m in forbidden.finditer(no_cmt):
+                  hits.append((f.as_posix(), m.group(0)))
+          if hits:
+              print("FORBIDDEN TOKENS FOUND:", hits, file=sys.stderr)
+              sys.exit(1)
+          print("[PASS] Zero forbidden tokens across all 12 Lean files.")
+          EOF
+
+      - name: Independent kernel replay via leanchecker --fresh (Wave6Crowns & Solution)
+        run: |
+          lake env leanchecker --fresh Wave6Crowns
+          lake env leanchecker --fresh Solution
+
+      - name: Live negative tamper test (active Lean 4.36.0 kernel must reject false theorem)
+        run: |
+          printf 'theorem tamper_false : (2 : Nat) + 2 = 5 := by decide\n' > /tmp/tamper_test.lean
+          if lake env lean /tmp/tamper_test.lean; then
+            echo "ERROR: Lean accepted false theorem!"
+            exit 1
+          else
+            echo "PASS: Lean 4.36.0 kernel rejected false theorem as expected."
+          fi
+
+      - name: Verify SHA-256 manifest
+        run: sha256sum -c CHECKSUMS.sha256
+
+      - name: Run AST-audited zero-float Python oracle + negative tamper tests
+        run: python3 scripts/verify_wave6.py --tamper-test

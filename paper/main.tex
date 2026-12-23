@@ -1,0 +1,408 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage[obeyspaces,spaces,hyphens]{url}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\emergencystretch=3em
+\DeclareRobustCommand{\code}[1]{{\upshape\footnotesize\def\UrlBreaks{\do\_\do\-\do\/\do\.\do\:\do\=}\def\UrlBigBreaks{\do\_\do\/}\nolinkurl{#1}}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\title[All-5-Pattern $\alpha^8$ Varieties, Natural Barriers, Flag PSD, Rosa \& Korsky--Zhi--Rudin]{%
+Simultaneous All-5-Pattern $\alpha^8$ Anisotropic Varieties, Natural-Density Barriers, Exact Integer Flag-Algebra PSD Duals, Mixed Van der Waerden / Cameron--Erd\H{o}s Structure, and Korsky--Zhi--Rudin Theorems in Zero-Mathlib Lean~4}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\date{December 23, 2026}
+
+\subjclass[2020]{Primary 11B25, 11B30, 05D10; Secondary 11D45, 11P70, 68V20}
+
+\keywords{Erd\H{o}s Problem \#142, anisotropic norm varieties, finite-field kernel duality, natural-density barriers, Fekete subadditivity, additive flag algebras, mixed van der Waerden numbers, Cameron--Erd\H{o}s counting, harmonic progressions, Balog--Szemer\'edi--Gowers, Rudin squares in arithmetic progressions, Lean~4 formal verification}
+
+\begin{document}
+
+\begin{abstract}
+We present a self-contained, zero-Mathlib Lean~4.36.0 corpus (\code{10,256} lines across \code{12} modules; \code{94} declarations audited via \texttt{\#print axioms}) and exact-integer verification suite advancing five structural frontiers connected to Erd\H{o}s Problem~\#142. Every proof is checked strictly by the Lean~4.36.0 kernel under \code{autoImplicit = false} and \code{warningAsError = true} with zero \code{sorry}, zero \code{admit}, zero \code{native_decide}, zero custom axioms, zero heartbeat or recursion overrides, independent replay via \code{leanchecker --fresh}, a live negative Lean tamper test, and an AST-audited zero-float Python oracle.
+
+\textbf{Pillar~1 (R311):} We prove universal all-$(k,n)$ finite-field Gaussian-elimination kernel duality $p^k|\ker M| = p^n|\ker M^T|$, classify the exact four-class Hankel bilinear slice spectrum ($p^2(2p-1)$, $3p^2-2p$, $\le (2p-1)^2$, $p^4$), and construct the anisotropic quartic-norm variety $B_5(p,m) \subset \F_p^{3m+4}$ ($p \equiv 1 \pmod 4$) achieving simultaneous $\alpha^8$ suppression across \emph{all} five-point linear patterns ($p^8\#\Lambda(B_5) \le 4|G|^2$ whenever $(p^3-1)(2p-1)^m \le p^{2m}$, three full exponents below random $\alpha^5$), with direct-product scaling to arbitrarily small $\alpha = p^{-t}$ and pure-kernel certification at $B_5(5,1)$ ($|B_5(5,1)| = 10{,}045$, $\#\mathrm{5AP} = 11{,}785$, $165.73\times$ below random $5^9$, permanent cofactor count~$489$).
+\textbf{Pillar~2 (R312):} We prove the simultaneous Fekete--Behrend--Kelley--Meka oscillation barrier ($\forall b \ge 3$, instantiated at $b = 12$) showing no proof using solely subadditivity, monotonicity, $1$-Lipschitz, and $16$-supermultiplicativity can separate Behrend $\exp(-c\sqrt{\log N})$ from Kelley--Meka $\exp(-c(\log N)^{1/12})$, together with a choice-free unamortized increment rank-loss barrier forcing $a+b \le 2$ to reach Behrend's exponent~$1/2$.
+\textbf{Pillar~3 (R313):} We formalize an exact-integer additive flag-algebra PSD sum-of-squares engine over arbitrary finite abelian groups, Goodman monochromatic $3$-AP and Schur identities, the $0$-axiom interval-$[1..11]$ Schur violation ($8/55 < 1/4$), and seven pair-weighted flag-algebra supersaturation and sharp cap duals at $m=5$ and $m=8$.
+\textbf{Pillar~4 (R314):} We prove a universal cumulative drift-cost inequality ($m \le 2\operatorname{posDrift}_p(S) + 2g$ for all $m \ge 1$), the exact prime Rosa mixed van der Waerden law $W(p) = p(p-1)+1$ ($\forall$ prime $p$), the universal lower bound $W(p+1) \ge p^2+3$ ($\forall$ odd prime $p \ge 3$), pure-kernel exact composite thresholds $W(4)=12$ and $W(6)=28$, and the Cameron--Erd\H{o}s hereditary bridge with exact $F_3(1..8) = 2,4,7,13,23,40,65,106$ ($106 < 13^2$).
+\textbf{Pillar~5 (R315):} We prove Korsky harmonic divisor-reciprocal duality, complete parametrization, prohibitions on three powers of~$2$ and three primes, exact $h_{\mathrm{harm}}(5,6,10,12,15,18) = (5,5,9,11,13,15)$, Zhi cleared H\"older energy interpolation $E_{a+u}^{u+v} \le E_a^v E_{a+u+v}^u$, persistent BSG hereditary cores with a $\Z/17\Z$ witness, and Rudin's $24 \mid (y^2-x^2)$ law and universal $\sqrt{8/3}$ squares-in-AP lower-bound family ($2M$ squares in $1+24i$ of length $M(3M-1)/2+1$).
+
+\emph{Epistemic disclaimer:} Erd\H{o}s Problem~\#142 remains open worldwide ($0/1{,}900$ grand open problems retired); this manuscript is not peer reviewed.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction, Attribution, and Honest Epistemic Scope}
+
+Erd\H{o}s Problem~\#142~\cite{BloomErdos142}, formulated by Erd\H{o}s and Tur\'an~\cite{ErdosTuran1936}, asks for an asymptotic formula for $r_k(N)$, the maximum cardinality of a subset of $\{1,\dots,N\}$ containing no nontrivial $k$-term arithmetic progression ($k$-AP), and in particular whether $r_k(N) = o(N/\log N)$ for every $k \ge 3$. Despite monumental upper bounds by Szemer\'edi~\cite{Szemeredi1975}, Gowers~\cite{Gowers1998,Gowers2001}, Kelley--Meka~\cite{KelleyMeka2023}, and Bloom--Sisask~\cite{BloomSisask2023}, juxtaposed with Behrend's sphere lower bound~\cite{Behrend1946}, the full conjecture remains open worldwide.
+
+\textbf{Honest Epistemic Boundary.} This paper neither resolves Erd\H{o}s Problem~\#142 nor claims journal peer review. All results belong to the sovereign research archive entry \code{0TH-2026-098} (results \code{R311}--\code{R315}), hosted at \url{https://github.com/0thernes/erdos-142-u3-alpha8-flag-psd-barrier-rosa-korsky}. Every mathematical claim is backed by a machine-checked Lean~4.36.0 theorem audited under \code{VerifyAxioms.lean} (strictly within \code{[propext, Classical.choice, Quot.sound]}, with $21/94$ declarations strictly choice-free and $4/94$ zero-axiom) and independently recomputed in exact integer arithmetic by \code{scripts/verify_wave6.py}.
+
+\textbf{Transparent Attribution to Prior Work (\code{0TH-2026-093} / \code{R281}).} Our earlier repository \code{0TH-2026-093} (\code{R281})~\cite{Donahue2026R281} established quartic-norm $N_4$ anisotropy for primes $p \equiv 1 \pmod 4$, $5$-AP vanishing on the norm-zero set $M_3 = N_4$, and the exact $5p^3 - 6p^2 + 3p - 1$ permanent $U^3$ vanishing-cofactor law (values $89, 489, 1441$ at $p=3,5,7$). Pillar~1 of the present work re-proves those prerequisites cleanly inside a zero-Mathlib build and delivers strictly new theorems: universal all-$(k,n)$ finite-field Gaussian-elimination kernel duality, exact four-class Hankel bilinear slice counting, simultaneous \emph{all-5-pattern} $\alpha^8$ suppression on $B_5(p,m)$ (upgrading \code{R281}'s 4-point $\alpha^6$ theorem by two exponents and one progression length), direct-product scaling to arbitrarily small $\alpha = p^{-t}$, and brute-force pure-kernel certification at $B_5(5,1)$.
+
+\begin{table}[htbp]
+\centering
+\caption{Audited scope and module inventory of Wave-6 (\code{0TH-2026-098}, \code{R311}--\code{R315}). Erd\H{o}s Problem~\#142 itself remains OPEN.}
+\label{tab:wave6-scope}
+\scriptsize
+\begin{tabular}{@{}c>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{6.5cm}rl@{}}
+\toprule
+ID & Module(s) & Core Machine-Checked Theorems & LOC & Class \\
+\midrule
+\code{R311} & \code{FpCore.lean}, \code{FpKernelDuality.lean}, \code{HigherOrderU3Alpha8Variety.lean} & Universal $\F_p$ kernel duality; 4-class Hankel spectrum; simultaneous all-5-pattern $\alpha^8$ suppression on $B_5(p,m)$; $\alpha = p^{-t}$ product scaling; exact $B_5(5,1)$ ($10{,}045$ pts, $11{,}785$ 5-APs, $165.73\times$ drop) & $4{,}331$ & B \\
+\code{R312} & \code{NaturalDensityBarrierAndFekete.lean} & Fekete subadditive dyadic envelopes; simultaneous Fekete--Behrend--Kelley--Meka oscillator ($\forall b \ge 3$, $b=12$); choice-free unamortized rank-loss barrier ($a+b \le 2$) & $1{,}013$ & B \\
+\code{R313} & \code{AdditiveFlagAlgebraPSD.lean} & Exact-integer PSD flag engine on \code{FinAbGroup N}; Goodman 3-AP \& Schur identities; $0$-axiom interval-$[1..11]$ violation ($8/55 < 1/4$); 7 pair-weighted $m=5,8$ flag duals & $1{,}452$ & B / E \\
+\code{R314} & \code{RosaMixedVdWAndCameronErdos.lean} & Universal drift-cost law ($\forall m \ge 1$); exact prime law $W(p)=p(p-1)+1$; $W(p+1) \ge p^2+3$; exact $W(4)=12$, $W(6)=28$; Cameron--Erd\H{o}s bridge \& exact $F_3(1..8)$ & $1{,}626$ & B \\
+\code{R315} & \code{KorskyHarmonicZhiEnergyAndRudin.lean} & Korsky reciprocal duality, complete parametrization, prohibitions \& exact $h_{\mathrm{harm}}(5..18)$; Zhi cleared H\"older interpolation \& persistent BSG; Rudin $24 \mid (y^2-x^2)$ \& $\sqrt{8/3}$ family & $1{,}343$ & B / E \\
+--- & \code{NonVacuityAndControls.lean}, \code{Wave6Crowns.lean}, \code{Challenge.lean}, \code{Solution.lean}, \code{VerifyAxioms.lean} & $8$ anti-vacuity positive/negative controls, $15$ decoupled specification targets with zero-\code{sorry} proofs, and $94$-declaration \texttt{\#print axioms} harness & $491$ & Audit \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+\section{Pillar 1 (R311): Universal \texorpdfstring{$\F_p$}{Fp} Kernel Duality and All-5-Pattern \texorpdfstring{$\alpha^8$}{alpha\textasciicircum 8} Varieties}
+
+To push deterministic pseudorandom pattern suppression beyond the $4$-point $\alpha^6$ regime of \code{R281}~\cite{Donahue2026R281} into five-point patterns $\{s_0, s_1, s_2, s_3, s_4\}$ at density $\alpha \approx 1/p$ with count $O(\alpha^8 |G|^2)$ (three full powers below the random expectation $\alpha^5 |G|^2$), we require exact fiber control over coupled bilinear Hankel systems over $\F_p$.
+
+\subsection{Universal All-\texorpdfstring{$(k,n)$}{(k,n)} Finite-Field Kernel Duality}
+
+In \code{Wave6Crowns/FpKernelDuality.lean}, we build a standalone Gaussian-elimination engine over $\F_p$ without Mathlib linear algebra, proving exact row-rank equals column-rank duality in cardinality form for every prime $p$ and all dimensions $k,n \in \N$:
+
+\begin{theorem}[Universal $\F_p$ Kernel Duality, \code{fp_kernel_duality}]
+\label{thm:fp-kernel-duality}
+Let $p$ be prime, $k, n \in \N$, and $M : \mathrm{Fin}\,k \to \mathrm{Fin}\,n \to \mathrm{Fin}\,p$. Writing $\mathrm{countKer}_p(M) = |\{x \in \F_p^n : Mx = 0\}|$ and $\mathrm{countLeftKer}_p(M) = |\{y \in \F_p^k : y^T M = 0\}|$,
+\[
+p^k \cdot \mathrm{countKer}_p(M) \;=\; p^n \cdot \mathrm{countLeftKer}_p(M).
+\]
+\end{theorem}
+
+The proof proceeds by strong induction on $k$ with column-pivoting elimination: if row~$0$ vanishes identically, the identity shifts $(k,n) \mapsto (k-1,n)$ with an exact factor of $p$ on the left kernel; otherwise choosing a pivot column $j_0$ with $M_{0,j_0} \neq 0$ produces an explicit bijection on right kernels and an exact unique-extension bijection on left kernels reducing $(k,n) \mapsto (k-1, n-1)$.
+
+\subsection{Quartic Norm Anisotropy and the Variety \texorpdfstring{$B_5(p,m)$}{B5(p,m)}}
+
+Fix a prime $p \equiv 1 \pmod 4$ with $i_{\mathrm{rt}}^2 \equiv -1 \pmod p$ and a quadratic non-residue $r \in \F_p^\times$. The quartic norm $N_4(u_0, u_1, u_2, u_3)$ of $\F_p(\sqrt[4]{r})/\F_p$ is multiplicative (\code{quarticNorm_mul_exact}), vanishes only at the origin (\code{quarticNorm_anisotropic}), and has uniform nonzero fibers $|N_4^{-1}(c)| = p^3 + p^2 + p + 1$ for every $c \in \F_p^\times$ (\code{quarticNorm_uniform_fibers}). By contrast, \code{control1_quarticNorm_isotropic_mod3} confirms $p \equiv 1 \pmod 4$ is essential: at $p = 3$ and $r = 2$, the nonzero vector $(2,1,1,0)$ obeys $N_4(2,1,1,0) = 18 \equiv 0 \pmod 3$. Define $G = \F_p^{3m+4}$ with coordinates $(x, y, z, u) \in \F_p^m \times \F_p^m \times \F_p^m \times \F_p^4$, and the anisotropic variety
+\[
+B_5(p, m) \;=\; \Bigl\{(x,y,z,u) \in \F_p^{3m+4} \;:\; \sum_{j=1}^m x_j y_j z_j + N_4(u) \equiv 0 \pmod p\Bigr\}.
+\]
+For any five pairwise distinct shifts $s_0, s_1, s_2, s_3, s_4 \in \F_p$, let $\Lambda_5(B_5)$ denote the pattern count $\mathrm{countPattern5}_{B_5}(p,m,r;s_0,\dots,s_4)$ of all pairs $(g, h) \in G^2$ satisfying $g + s_t h \in B_5(p,m)$ for every $0 \le t \le 4$.
+
+\begin{lemma}[Vandermonde Annihilation]
+\label{lem:vandermonde}
+Formalized in \code{b5_vandermonde_forces_du_zero_and_cubics}: the degree-$4$ polynomial
+\[
+P(t) \;=\; \sum_{j=1}^m (x_j + t v_j)(y_j + t w_j)(z_j + t r_j) + N_4(u + t\,du)
+\]
+vanishes at five distinct points $s_0,\dots,s_4 \in \F_p$ if and only if all five coefficients of $1, t, t^2, t^3, t^4$ vanish modulo~$p$. In particular, $N_4(du) \equiv 0 \pmod p$, forcing $du = 0$ by anisotropy, and reducing the remaining constraints to three coupled bilinear Hankel equations in $(x,y,z)$ parameterized by $(v,w,r)$.
+\end{lemma}
+
+Applying Theorem~\ref{thm:fp-kernel-duality} to the $3 \times 3$ Hankel coefficient matrix for each coordinate slice $(a_1, a_2, a_3) \in \F_p^3$ yields an exact four-class slice count $\mathrm{hankelCount}(p, a_1, a_2, a_3)$:
+\begin{itemize}
+  \item Class~0 ($a_1 = a_2 = a_3 = 0$): trivial slice count $p^4$;
+  \item Class~1 ($a_1 = a_2 = 0, a_3 \neq 0$): exact count $p^2(2p - 1)$ (\code{hankel_class1_exact});
+  \item Class~2 ($a_1 = 0, a_2 \neq 0$): exact count $3p^2 - 2p$ (\code{hankel_class2_exact});
+  \item Class~3 ($a_1 \neq 0$): quadratic root bound $\le (2p - 1)^2$ (\code{hankel_class3_bound}).
+\end{itemize}
+Because $3p^2 - 2p \le (2p-1)^2 \le p^2(2p-1)$ for all primes $p \ge 3$ (\code{hankel_count_upper_bound}), summing the $m$-fold product over $(a_1,a_2,a_3) \in \F_p^3$ proves our Pillar~1 headline theorem:
+
+\begin{theorem}[All-5-Pattern $\alpha^8$ Suppression and Direct-Product Scaling]
+\label{thm:b5-alpha8}
+Formalized in \code{b5_all_5patterns_alpha8_bound}, \code{b5_alpha8_asymptotic_regime}, and \code{b5_direct_product_alpha8_scaling}: for every prime $p \equiv 1 \pmod 4$, non-square $r \in \F_p^\times$, $m \in \N$, and pairwise distinct $s_0,\dots,s_4 \in \F_p$,
+\[
+p^3 \cdot \Lambda_5(B_5(p,m)) \;\le\; (p^3 + p^2 + p + 1) p^{2m}\Bigl(p^{4m} + (p^3 - 1)\bigl(p^2(2p-1)\bigr)^m\Bigr).
+\]
+Consequently, whenever $(p^3 - 1)(2p - 1)^m \le p^{2m}$ (for instance $m \ge 7$ at $p = 5$, witnessed in \code{control2_b5_p5_m7_nonvacuous}), writing $|G| = p^{3m+4}$ and $\alpha \approx p^{-1}$,
+\[
+p^8 \cdot \Lambda_5(B_5(p,m)) \;\le\; 4\,|G|^2.
+\]
+Moreover, $t$-fold direct products $B_5(p,m)^t \subset G^t$ scale to arbitrarily small density $\alpha \approx p^{-t}$ with $(p^t)^8 C^t \le 4^t (|G|^t)^2$.
+\end{theorem}
+
+\begin{proposition}[Exact Finite Certification at $B_5(5,1)$, \code{b5_p5_m1_exact_5ap}]
+For $(p, m, r) = (5, 1, 2)$ in $G = \F_5^7$ ($|G| = 78{,}125$), exact kernel evaluation confirms $|B_5(5,1)| = 10{,}045$, $\#\mathrm{5AP}(B_5(5,1)) = 11{,}785 < 5^6 = 15{,}625$, and $165 \cdot \#\mathrm{5AP}(B_5(5,1)) = 1{,}944{,}525 < 5^9 = 1{,}953{,}125$ (a $165.73\times$ drop below the random benchmark $5^9$, with permanent $U^3$ vanishing-cofactor count $5\cdot 5^3 - 6\cdot 5^2 + 3\cdot 5 - 1 = 489$).
+\end{proposition}
+
+\FloatBarrier
+
+\section{Pillar 2 (R312): Natural-Density Barriers and Unamortized Rank-Loss Obstructions}
+
+A recurring question around Erd\H{o}s Problem~\#142 asks how much structural information about $r_3(N)$ follows from abstract black-box axioms alone (subadditivity, monotonicity, $1$-Lipschitz growth, and dyadic supermultiplicativity), and why existing density-increment arguments stall short of Behrend's $\exp(-c\sqrt{\log N})$ exponent. Pillar~2 (module \code{NaturalDensityBarrierAndFekete.lean}) formalizes two barriers.
+
+\subsection{The Simultaneous Fekete--Behrend--Kelley--Meka Oscillation Barrier}
+
+Given a dyadic profile $v : \N \to \N$ obeying $0 \le v(k+1) - v(k) \le 1$, $v(k) \le k$, and a mild concavity condition (\code{DyadicProfile v}), define the ceiling envelope $f_v(N) = \mathrm{dyadicEnvelope}(v, N)$ with $f_v(2^k) = 2^{k - v(k)}$. We prove:
+\begin{enumerate}
+  \item Exact Fekete subadditivity: $f_v(M + N) \le f_v(M) + f_v(N)$ for all $M, N \in \N$ (\code{dyadicEnvelope_fekete_subadditive});
+  \item Monotonicity and $1$-Lipschitz continuity: $f_v(N) \le f_v(N+1) \le f_v(N) + 1$ (\code{dyadicEnvelope_mono_and_one_lip});
+  \item Dyadic $16$-supermultiplicativity: $f_v(M) f_v(N) \le f_v(16MN)$ for all $M, N \ge 1$ (\code{dyadicEnvelope_supermult_16}).
+\end{enumerate}
+
+Splicing flat plateaus and unit-slope ramps across a rapidly growing tower \code{oscHeight b j} gives an explicit profile \code{oscProfile b} for every integer $b \ge 3$:
+
+\begin{theorem}[Simultaneous Fekete--Behrend--Kelley--Meka Barrier]
+\label{thm:fekete-barrier}
+Formalized in \code{simultaneous_fekete_behrend_oscillation_barrier} and \code{kelley_meka_vs_behrend_oscillator}: for every integer $b \ge 3$ (in particular $b = 12$, matching Kelley--Meka's $\exp(-c(\log N)^{1/12})$ regime~\cite{KelleyMeka2023}), there exists $f : \N \to \N$ satisfying exact Fekete subadditivity, monotonicity, $1$-Lipschitzness, and $16$-supermultiplicativity simultaneously, such that along infinitely many scales $j \in \N$:
+\begin{itemize}
+  \item At Behrend peaks $L_p = H_{j+1}^2$, $f(2^{L_p}) \cdot 2^{v(L_p)} = 2^{L_p}$ with $v(L_p) \ge \sqrt{L_p}$ (Behrend decay);
+  \item At Kelley--Meka troughs $L_t = H_j^b$, $f(2^{L_t}) \cdot 2^{v(L_t)} = 2^{L_t}$ with $v(L_t) \le 2\,L_t^{1/b}$ (Kelley--Meka decay).
+\end{itemize}
+\end{theorem}
+
+Thus any proof that treats $r_3(N)$ solely through Fekete subadditivity, monotonicity, $1$-Lipschitz increments, and multiplicative product bounds is provably incapable of separating Behrend's $\exp(-c\sqrt{\log N})$ from Kelley--Meka's $\exp(-c(\log N)^{1/12})$.
+
+\subsection{Choice-Free Unamortized Density-Increment Rank-Loss Barrier}
+
+An abstract local density-increment schema (\code{UnamortizedIncrementSchema}) models an iteration taking $c_1 D^a$ local steps to boost density from $2^{-D}$ to $1$, each incurring codimension loss $c_2 D^b$ without global amortization across rounds, yielding ambient log-scale requirement $L \ge c_1 c_2 D^{a+b}$ (\code{unamortized_increment_rank_loss_barrier}). Using strictly \code{[propext, Quot.sound]} (zero \code{Classical.choice}), we prove:
+
+\begin{theorem}[Necessity of Global Amortization]
+\label{thm:unamortized-barrier}
+Formalized in \code{unamortized_strictly_below_behrend} and \code{behrend_exponent_requires_amortization}: if $a + b \ge 3$, then for every $K \ge 1$ and $D \ge K^2 + 1$, any unamortized schema obeys $K^2 D^2 < L$, placing its upper-bound exponent strictly below Behrend's $1/2$. Equivalently, reaching $L \le C D^2$ for some $C \ge 1$ and all $D \ge 1$ forces $a + b \le 2$.
+\end{theorem}
+
+Control \code{control3_increment_schema_contrast} contrasts the blocked unamortized schemas of Kelley--Meka ($a=11, b=1$) and Raghavan ($a=5, b=1$) against an amortized schema ($a=1, b=1$) attaining $a+b = 2$.
+
+\FloatBarrier
+
+\section{Pillar 3 (R313): Exact-Integer Additive Flag-Algebra PSD Duals}
+
+Motivated by Razborov's flag algebras~\cite{Razborov2007} and Goodman's monochromatic triangle formula~\cite{Goodman1959}, Pillar~3 (\code{Wave6Crowns/AdditiveFlagAlgebraPSD.lean}) constructs a purely algebraic, exact-integer positive-semidefinite (PSD) sum-of-squares framework over any finite abelian group \code{FinAbGroup N} with additive representation count $r(s) = |\{(a,b) \in A^2 : a+b=s\}|$ and additive energy $E(A) = \sum_s r(s)^2$.
+
+\subsection{Exact Goodman Identities and the Interval-\texorpdfstring{$[1..11]$}{[1..11]} Schur Violation}
+
+For any subset $A \subseteq G$ of a finite abelian group $G$ of order $N$ with $2$ invertible, let $T_3^{\neq 0}(A)$ count nontrivial $3$-APs $(x, x+d, x+2d)$ with $d \neq 0$, and let $S(A) = |\{(a,b,c) \in A^3 : a+b=c\}|$ count Schur triples. We prove:
+\begin{itemize}
+  \item \textbf{Monochromatic $3$-AP Goodman Identity} (\code{ap3_goodman_monochromatic_exact}):
+  \[
+  T_3^{\neq 0}(A) + T_3^{\neq 0}(G \setminus A) \;=\; N^2 - 3|A|(N - |A|) - N,
+  \]
+  yielding the sharp one-color lower bound $4\bigl(T_3^{\neq 0}(A) + T_3^{\neq 0}(G \setminus A)\bigr) \ge N(N - 4)$ (\code{ap3_goodman_one_color_lb});
+  \item \textbf{Group Schur Goodman Identity} (\code{schur_goodman_group_exact}):
+  \[
+  S(A) + S(G \setminus A) \;=\; N^2 - 3|A|(N - |A|),
+  \]
+  so every $2$-coloring of any finite abelian group has at least $N^2/4$ monochromatic Schur triples;
+  \item \textbf{Strict Integer-Interval Violation} (\code{schur_interval11_beats_group_goodman}, zero axioms \code{[]}): on $\{1,\dots,11\}$ ($55$ total triples $x+y=z$), the $2$-coloring $A = \{1,2,4,8,11\}$ vs.\ $B = \{3,5,6,7,9,10\}$ yields strictly $8$ monochromatic Schur triples, certifying $8/55 < 1/4$ ($32 < 55$).
+\end{itemize}
+
+\subsection{Pair-Weighted Flag-Algebra Supersaturation and Cap Duals (\texorpdfstring{$m = 5, 8$}{m = 5, 8})}
+
+Evaluating nonnegative quadratic forms $\sum_i c_i \bigl(\sum_j w_{ij} \mathbf{1}_A(x_j)\bigr)^2 \ge 0$ (\code{flag_psd_sum_of_squares_nonneg}) averaged over $m$-element progressions $(x, x+d, \dots, x+(m-1)d)$ in $G$ produces exact cleared-integer inequalities bounding $T_3^{\neq 0}(A)$ from below across every density regime. Table~\ref{tab:flag-duals} compiles all seven machine-checked dual certificates.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact-integer flag-algebra PSD duals over finite abelian groups $G$ of order $N$ (\code{AdditiveFlagAlgebraPSD.lean}), assuming $\gcd(N,6)=1$ ($m=5$) or $\gcd(N,210)=1$ ($m=8$).}
+\label{tab:flag-duals}
+\scriptsize
+\begin{tabular}{@{}c>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{4.5cm}@{}}
+\toprule
+$m$ & Lean Theorem & Exact Cleared-Integer Inequality & Density Regime / Role \\
+\midrule
+$5$ & \code{flag_m5_low_density_supersat} & $|A|(8|A| - 3N - 5) \le 8\,T_3^{\neq 0}(A)$ & Low-density supersat.\ ($\alpha > 3/8$) \\
+$5$ & \code{flag_m5_universal_cap_bound} & $T_3^{\neq 0}(A) = 0 \implies 8|A| \le 3N + 5$ & Exact sharp cap on $\Z/5,7,11\Z$ \\
+$5$ & \code{flag_m5_mid_density_supersat} & $|A|(4|A| - 2N - 2) \le 2\,T_3^{\neq 0}(A)$ & Mid-density supersat.\ ($\alpha > 1/2$) \\
+$8$ & \code{flag_m8_low_density_supersat} & $|A|(239|A| - 84N - 155) \le 312\,T_3^{\neq 0}(A)$ & Low-density ($\alpha > 84/239$) \\
+$8$ & \code{flag_m8_universal_cap_bound} & $T_3^{\neq 0}(A) = 0 \implies 239|A| \le 84N + 155$ & Improved universal $3$-AP-free cap \\
+$8$ & \code{flag_m8_half_density_supersat} & $|A|(189|A| - 80N - 109) \le 156\,T_3^{\neq 0}(A)$ & Half-density ($\alpha > 80/189$) \\
+$8$ & \code{flag_m8_high_density_supersat} & $|A|(277|A| - 126N - 151) \le 156\,T_3^{\neq 0}(A)$ & High-density ($\alpha > 126/277$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Control \code{control4_flag_m5_cap_exact_sharpness} (zero axioms \code{[]}) confirms that the universal cap $8|A| \le 3N+5$ produces the exact cyclic maxima $r_3(\Z/5\Z) \le 2$, $r_3(\Z/7\Z) \le 3$, and $r_3(\Z/11\Z) \le 4$ while ruling out sizes $3$, $4$, and $5$ respectively.
+
+\FloatBarrier
+
+\section{Pillar 4 (R314): Rosa Mixed Van der Waerden Thresholds and Cameron--Erd\H{o}s Counting}
+
+Pillar~4 (\code{Wave6Crowns/RosaMixedVdWAndCameronErdos.lean}) resolves exact prime and low-composite thresholds for Rosa's mixed van der Waerden hitting problem $W(k)$ and bridges Cameron--Erd\H{o}s $k$-AP-free subset counting $F_k(n)$~\cite{CameronErdos1990} directly to $r_k(N)$.
+
+\subsection{Hitting Equivalence, Cumulative Drift Cost, and Exact Prime Classification}
+
+Call $H \subseteq \{1,\dots,n\}$ a \emph{$k$-AP hitting set} (\code{IsHittingSet k n H}) if every nontrivial $k$-AP in $\{1,\dots,n\}$ intersects $H$. Let $W(k)$ be the least integer $n$ admitting no $k$-AP hitting set of size $\le k - 1$ (\code{IsRosaThreshold k n}). First, \code{rosa_hitting_iff_rk_bound} establishes the exact duality: no hitting set of size $< k$ exists on $\{1,\dots,n\}$ if and only if every $k$-AP-free subset $A \subseteq \{1,\dots,n\}$ obeys $|A| + k \le n$, i.e., $W(k) = \min\{n : r_k(n) \le n - k\}$.
+
+\begin{theorem}[Universal Cumulative Drift-Cost Inequality, \code{rosa_cumulative_drift_cost}]
+\label{thm:rosa-drift}
+Let $p \ge 2$, $g \ge 0$, and $m \ge 1$ (with \emph{no} upper restriction $m \le p$). For every $k = p + g$ and every $k$-AP hitting set $H$ on $\{1,\dots,(k-1)p + m\}$ of length $|H| \le k - 1$, let $S = \mathrm{canonicalHoles}((k-1)p + m, H)$ be the sorted deduplicated list of hitting points and let $\mathrm{posDrift}_p(S) = \sum_i \max(0, (s_{i+1} - s_i) - p)$ measure total excess inter-hole spacing above stride~$p$. Then
+\[
+m \;\le\; 2\,\mathrm{posDrift}_p(S) + 2g.
+\]
+\end{theorem}
+
+The proof tracks two interleaved residue lanes modulo~$p$ across the sorted holes, showing that any step-1 gap exceeding $p$ must be absorbed either by a strictly positive drift increment or by one of the $g$ surplus holes (non-vacuously witnessed at $k=4, p=3, g=1, m=2$ by $H = [1,5,8]$ in \code{control6_rosa_drift_witness_k4}). Specializing $g = 0$ immediately forces $W(k) \le k(k-1) + 1$ for all $k \ge 2$ (\code{rosa_upper_bound_all_k}), while periodic and shifted prime-residue hitting sets yield:
+
+\begin{theorem}[Exact Prime Classification, Prime-Plus-One Bound, and Composite Extremals]
+\label{thm:rosa-main}
+Formalized in \code{rosa_exact_all_primes}, \code{rosa_lower_bound_prime_plus_one}, \code{rosa_exact_k4}, \code{rosa_exact_k6}, and \code{rosa_exact_table}:
+\begin{enumerate}
+  \item For every prime $p$: $W(p) = p(p - 1) + 1$.
+  \item For every odd prime $p \ge 3$: $W(p + 1) \ge p^2 + 3$.
+  \item Pure-kernel exhaustive certification establishes the exact composite thresholds $W(4) = 12 < 13$ and $W(6) = 28 < 31$ (\code{control5_rosa_composite_strict_gap}), yielding the verified table:
+  \[
+  W(2)=3,\;\; W(3)=7,\;\; W(4)=12,\;\; W(5)=21,\;\; W(6)=28,\;\; W(7)=43,\;\; W(11)=111,
+  \]
+  together with $W(8) \ge 52$ and $W(12) \ge 124$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Cameron--Erd\H{o}s Counting and Exact \texorpdfstring{$F_3(1..8)$}{F3(1..8)}}
+
+Let $F_k(n) = \mathrm{countKAPFree}(k, n)$ denote the number of $k$-AP-free subsets of $\{1,\dots,n\}$. We establish the hereditary lower bound $2^{|A|} \le F_k(n)$ for every $k$-AP-free set $A$ (\code{cameron_erdos_hereditary_lower_bound}), exact submultiplicativity $F_k(m+n) \le F_k(m)F_k(n)$ (\code{cameron_erdos_submultiplicative}), the block regularity bridge $F_k(N) \le 2^{r+\Delta} \implies r_k(tN) \le t(r+\Delta)$ (\code{cameron_erdos_dyadic_regularity_bridge}), and pure-kernel exact values (\code{cameron_erdos_k3_exact_table}, axioms \code{[propext]}):
+\[
+F_3(1..8) \;=\; (2,\; 4,\; 7,\; 13,\; 23,\; 40,\; 65,\; 106),
+\]
+witnessing strict submultiplicativity $F_3(8) = 106 < 169 = 13^2 = F_3(4)^2$.
+
+\FloatBarrier
+
+\section{Pillar 5 (R315): Korsky Harmonic Reciprocals, Zhi Energy Interpolation, Persistent BSG, and Rudin's Squares in AP}
+
+The fifth pillar (\code{KorskyHarmonicZhiEnergyAndRudin.lean}) unifies three multiplicative-additive problems tied to Erd\H{o}s Problem~\#142.
+
+\subsection{Korsky Harmonic Triples and Exact Extremals \texorpdfstring{$h_{\mathrm{harm}}(N)$}{h\_harm(N)}}
+
+Three positive integers $0 < a < b < c$ form a \emph{harmonic triple} (\code{IsHarmonicTriple a b c}) if $1/a + 1/c = 2/b$, encoded without division as $2ac = b(a+c)$. We prove:
+\begin{itemize}
+  \item \textbf{Divisor-Reciprocal Duality} (\code{korsky_divisor_reciprocal_duality}): whenever $a, b, c \mid D$ ($D > 0$), $(a,b,c)$ is a harmonic triple if and only if $(D/c, D/b, D/a)$ is a nontrivial $3$-AP.
+  \item \textbf{Complete Parametrization \& Near-$1$ Family} (\code{korsky_complete_parametrization}, \code{korsky_near_one_infinite_family}): every harmonic triple arises from coprime $u < v$ via $(a,b,c) = g \cdot (u(u+v), 2uv, v(u+v))$ (up to factor~$2$ when $2 \mid u+v$), and $(u,v) = (m, m+1)$ gives an infinite family with $c/a \to 1$.
+  \item \textbf{Arithmetic Prohibitions} (\code{korsky_no_three_powers_of_two}, \code{korsky_no_three_primes}): no three powers of~$2$ and no three primes form a harmonic triple (contrasted against $(2,3,6)$ in \code{control7_korsky_witness_vs_pow2}).
+  \item \textbf{Quantitative $r_3$ Transfer \& Pure-Kernel Exact Table} (\code{korsky_quantitative_r3_transfer}, \code{korsky_exact_hharm_table}): letting $h_{\mathrm{harm}}(N)$ denote the maximum size of a harmonic-triple-free subset of $\{1,\dots,N\}$, we certify exactly:
+  \[
+  h_{\mathrm{harm}}(5)=5,\;\; h_{\mathrm{harm}}(6)=5,\;\; h_{\mathrm{harm}}(10)=9,\;\; h_{\mathrm{harm}}(12)=11,\;\; h_{\mathrm{harm}}(15)=13,\;\; h_{\mathrm{harm}}(18)=15.
+  \]
+\end{itemize}
+At $N = 15$, deleting $\{6, 12\}$ fails because $(3, 5, 15)$ is a harmonic triple ($2 \cdot 3 \cdot 15 = 90 = 5 \cdot 18$); deleting $\{6, 15\}$ succeeds, certifying $h_{\mathrm{harm}}(15) = 13$ cleanly inside the kernel.
+
+\subsection{Zhi Cleared H\"older Energy Interpolation and Persistent BSG Cores}
+
+For any finite multiplicity function $r : \mathrm{Fin}\,N \to \N$, let $E_k(r) = \sum_x r(x)^k$ denote the $k$-th additive energy moment. By iterated Cauchy--Schwarz log-convexity ($E_{k+1}^2 \le E_k E_{k+2}$, \code{zhi_energy_log_convex}, strictly witnessed on $[1,3]$ with $100 < 112$ in \code{control8_zhi_strict_and_rudin_min}), we prove cleared integer H\"older interpolation across arbitrary exponents:
+
+\begin{theorem}[Zhi Cleared H\"older Energy Interpolation]
+\label{thm:zhi-holder}
+Formalized in \code{zhi_holder_cleared_energy_interpolation}: for every finite multiplicity function $r : \mathrm{Fin}\,N \to \N$ and all $a, u, v \in \N$,
+\[
+\bigl(E_{a+u}(r)\bigr)^{u+v} \;\le\; \bigl(E_a(r)\bigr)^v \cdot \bigl(E_{a+u+v}(r)\bigr)^u.
+\]
+\end{theorem}
+
+Paired with choice-free popular-sum sifting (\code{zhi_popular_sum_sifting}), we prove hereditary persistence for Balog--Szemer\'edi--Gowers~\cite{BalogSzemeredi1994,Schoen2015} cores:
+
+\begin{theorem}[Persistent BSG Hereditary Core]
+\label{thm:persistent-bsg}
+Formalized in \code{persistent_bsg_hereditary_core} and \code{persistent_bsg_z17_witness}: in any finite abelian group $G$, if $B \subseteq A'$ with $|A'+A'| \le K|A'|$ and $|A'| \le m|B|$, then $B$ inherits both bounded doubling $|B+B| \le mK|B|$ and high additive energy $|B|^4 \le K|A'| E(B)$, witnessed concretely inside $\Z/17\Z$.
+\end{theorem}
+
+\subsection{Rudin's Squares in Arithmetic Progressions}
+
+Rudin~\cite{Rudin1960} conjectured that an arithmetic progression of length $N$ contains at most $O(\sqrt{N})$ squares (the best unconditional upper bound remains $O(N^{3/5}(\log N)^{O(1)})$ by Bombieri--Granville--Pintz~\cite{BGP1992}). We formalize the exact modular obstruction and the optimal known $\sqrt{8/3}$ lower-bound progression:
+
+\begin{theorem}[Rudin $24$-Divisibility and Universal $\sqrt{8/3}$ Family]
+\label{thm:rudin}
+Formalized in \code{rudin_three_squares_24_dvd_diff}, \code{rudin_sqrt_8_over_3_lower_bound}, and \code{rudin_finite_witnesses}:
+\begin{enumerate}
+  \item For every coprime $3$-AP of squares $x^2 < y^2 < z^2$ ($\gcd(x,y) = 1$, $x^2 + z^2 = 2y^2$), necessarily $24 \mid (y^2 - x^2)$, with minimal realization $(1^2, 5^2, 7^2)$ ($d = 24$).
+  \item For every $M \ge 1$, the arithmetic progression $a_i = 1 + 24i$ of length $L = M(3M-1)/2 + 1$ contains $2M$ distinct perfect squares $(6k \pm 1)^2$ ($0 \le k \le M-1$), obeying $8(L - 1) \le 3(2M)^2$ (asymptotic count $\sqrt{8/3}\,\sqrt{L}$).
+  \item Zero-axiom kernel checks (\code{[]}) certify the finite witnesses $(3/3, 4/5, 5/8, 7/16, 8/23)$ matching the pentagonal family.
+\end{enumerate}
+\end{theorem}
+
+\FloatBarrier
+
+\section{Lean~4.36.0 Verification Architecture and Independent Audits}
+
+All twelve modules compile under pinned \code{leanprover/lean4:v4.36.0} with zero Mathlib, \code{autoImplicit = false}, and \code{warningAsError = true}. Independent safeguards include:
+\begin{enumerate}
+  \item \textbf{Full Axiom Audit (\code{VerifyAxioms.lean}):} All $94$ exported declarations ($71$ pillar theorems, $8$ controls, $15$ \code{Solution.lean} proofs) are strictly bounded within \code{[propext, Classical.choice, Quot.sound]}: specifically $4$ use zero axioms (\code{[]}), $4$ use \code{[propext]}, $13$ use \code{[propext, Quot.sound]} ($21$ strictly choice-free), and $73$ use \code{[propext, Classical.choice, Quot.sound]}. Zero \code{sorry}, \code{admit}, \code{native_decide}, custom \code{axiom}, \code{unsafe}, \code{partial}, or heartbeat/recursion overrides exist anywhere in the $10{,}256$-line codebase.
+  \item \textbf{Independent Kernel Replay \& Live Tamper Rejection:} Both \code{lake env leanchecker --fresh Wave6Crowns} and \code{lake env leanchecker --fresh Solution} pass with exit code~$0$. A live negative tamper check (\code{theorem bad : 2 + 2 = 5 := by decide}) is rejected by the active Lean~4.36.0 kernel with exit code~$1$.
+  \item \textbf{Independent Zero-Float Python Oracle (\code{scripts/verify_wave6.py --tamper-test}):} Self-audits its own AST for zero \code{ast.Div} nodes and zero \code{float} references, recomputes every finite table and algebraic identity across all five pillars in exact arbitrary-precision integers, and catches all $5$ synthetic tamper corruptions.
+  \item \textbf{Cryptographic Provenance:} All source files, axiom logs, monograph PDF, and arXiv tarball are locked under \code{CHECKSUMS.sha256}, sealed with a DigiCert RFC~3161 timestamp (\code{CHECKSUMS.sha256.tsr}), verified on GitHub Actions Ubuntu CI, and archived permanently on Software Heritage (SWHID).
+\end{enumerate}
+
+\textbf{AI-Assistance and Authorship Disclosure.} AI-assisted formalization and LaTeX drafting tools were utilized under the direction, verification, and responsibility of Alexander Stephen Donahue. Every mathematical claim in this manuscript rests solely on machine-checked Lean~4.36.0 kernel proofs and independent exact-integer verification.
+
+\begin{thebibliography}{18}
+
+\bibitem{BalogSzemeredi1994}
+A.~Balog and E.~Szemer\'edi, \emph{A statistical theorem of set addition}, Combinatorica \textbf{14} (1994), no.~3, 263--268. \url{https://doi.org/10.1007/BF01212974}
+
+\bibitem{Behrend1946}
+F.~A.~Behrend, \emph{On sets of integers which contain no three terms in arithmetical progression}, Proc. Natl. Acad. Sci. USA \textbf{32} (1946), no.~12, 331--332. \url{https://doi.org/10.1073/pnas.32.12.331}
+
+\bibitem{BloomErdos142}
+T.~F.~Bloom, \emph{Erd\H{o}s Problem \#142}, Erd\H{o}s Problems database, \url{https://www.erdosproblems.com/142}.
+
+\bibitem{BloomSisask2023}
+T.~F.~Bloom and O.~Sisask, \emph{An improvement to the Kelley--Meka bounds on three-term arithmetic progressions}, preprint (2023), \url{https://arxiv.org/abs/2309.02353}.
+
+\bibitem{BGP1992}
+E.~Bombieri, A.~Granville, and J.~Pintz, \emph{Squares in arithmetic progressions}, Duke Math. J. \textbf{66} (1992), no.~3, 369--385. \url{https://doi.org/10.1215/S0012-7094-92-06612-9}
+
+\bibitem{CameronErdos1990}
+P.~J.~Cameron and P.~Erd\H{o}s, \emph{On the number of sets of integers with various properties}, in \emph{Number Theory (Banff, AB, 1988)}, de Gruyter, Berlin, 1990, pp.~61--79.
+
+\bibitem{Donahue2026R281}
+A.~S.~Donahue, \emph{Deterministic Anisotropic Norm-Form Varieties, Non-Abelian Schoen--Shao BSG, All-Degree $PC_{2d+1}$ Spheres, and Skewed $\{0,1,2,4\}$ Barriers in Zero-Mathlib Lean~4} (\code{0TH-2026-093}, \code{R281}--\code{R284}), GitHub repository (2026), \url{https://github.com/0thernes/erdos-142-norm-varieties-nonabelian-bsg-pc-skewed}.
+
+\bibitem{ErdosTuran1936}
+P.~Erd\H{o}s and P.~Tur\'an, \emph{On some sequences of integers}, J. London Math. Soc. \textbf{s1-11} (1936), no.~4, 261--264. \url{https://doi.org/10.1112/jlms/s1-11.4.261}
+
+\bibitem{Goodman1959}
+A.~W.~Goodman, \emph{On sets of acquaintances and strangers at any party}, Amer. Math. Monthly \textbf{66} (1959), no.~9, 778--783. \url{https://doi.org/10.1080/00029890.1959.11989408}
+
+\bibitem{Gowers1998}
+W.~T.~Gowers, \emph{A new proof of Szemer\'edi's theorem for arithmetic progressions of length four}, Geom. Funct. Anal. \textbf{8} (1998), no.~3, 529--551. \url{https://doi.org/10.1007/s000390050065}
+
+\bibitem{Gowers2001}
+W.~T.~Gowers, \emph{A new proof of Szemer\'edi's theorem}, Geom. Funct. Anal. \textbf{11} (2001), no.~3, 465--588. \url{https://doi.org/10.1007/s00039-001-0332-9}
+
+\bibitem{Green2005}
+B.~Green, \emph{A Szemer\'edi-type regularity lemma in abelian groups, with applications}, Geom. Funct. Anal. \textbf{15} (2005), no.~2, 340--376. \url{https://doi.org/10.1007/s00039-005-0509-8}
+
+\bibitem{GreenTao2008}
+B.~Green and T.~Tao, \emph{An inverse theorem for the Gowers $U^3(G)$ norm}, Proc. Edinb. Math. Soc. (2) \textbf{51} (2008), no.~1, 73--153. \url{https://doi.org/10.1017/S0013091505000325}
+
+\bibitem{KelleyMeka2023}
+Z.~Kelley and R.~Meka, \emph{Strong bounds for 3-progressions}, preprint (2023), \url{https://arxiv.org/abs/2302.05537}.
+
+\bibitem{Razborov2007}
+A.~A.~Razborov, \emph{Flag algebras}, J. Symbolic Logic \textbf{72} (2007), no.~4, 1239--1282. \url{https://doi.org/10.2178/jsl/1203350785}
+
+\bibitem{Rudin1960}
+W.~Rudin, \emph{Trigonometric series with gaps}, J. Math. Mech. \textbf{9} (1960), no.~2, 203--227. \url{https://doi.org/10.1512/iumj.1960.9.59013}
+
+\bibitem{Schoen2015}
+T.~Schoen, \emph{New bounds in Balog--Szemer\'edi--Gowers theorem}, Combinatorica \textbf{35} (2015), no.~6, 695--701. \url{https://doi.org/10.1007/s00493-014-3077-4}
+
+\bibitem{Szemeredi1975}
+E.~Szemer\'edi, \emph{On sets of integers containing no $k$ elements in arithmetic progression}, Acta Arith. \textbf{27} (1975), 199--245.
+
+\end{thebibliography}
+
+\end{document}
