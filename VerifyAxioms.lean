@@ -19,7 +19,7 @@ ZERO custom axioms!).
 #print axioms Wave6Crowns.FpKernel.sumVec4_prod_pow
 #print axioms Wave6Crowns.FpKernel.fp_kernel_duality
 
--- Pillar 1 (R311): U^3-Uniform α^8 Variety B_5(p, m)
+-- Pillar 1 (R317): U^3-Uniform α^8 Variety B_5(p, m)
 #print axioms Wave6Crowns.HigherOrderVariety.quarticNorm_mul_exact
 #print axioms Wave6Crowns.HigherOrderVariety.quarticNorm_anisotropic
 #print axioms Wave6Crowns.HigherOrderVariety.exists_quad_form_rep
@@ -35,7 +35,7 @@ ZERO custom axioms!).
 #print axioms Wave6Crowns.HigherOrderVariety.b5_direct_product_alpha8_scaling
 #print axioms Wave6Crowns.HigherOrderVariety.b5_p5_m1_exact_5ap
 
--- Pillar 2 (R312): Natural Density-Increment & Simultaneous Fekete-Behrend Barriers
+-- Pillar 2 (R318): Natural Density-Increment & Simultaneous Fekete-Behrend Barriers
 #print axioms Wave6Crowns.NaturalBarrier.dyadicEnvelope_fekete_subadditive
 #print axioms Wave6Crowns.NaturalBarrier.dyadicEnvelope_mono_and_one_lip
 #print axioms Wave6Crowns.NaturalBarrier.oscProfile_is_dyadicProfile
@@ -45,7 +45,7 @@ ZERO custom axioms!).
 #print axioms Wave6Crowns.NaturalBarrier.unamortized_strictly_below_behrend
 #print axioms Wave6Crowns.NaturalBarrier.behrend_exponent_requires_amortization
 
--- Pillar 3 (R313): Additive Flag Algebra PSD Engine & Multiplicity Bounds
+-- Pillar 3 (R319): Additive Flag Algebra PSD Engine & Multiplicity Bounds
 #print axioms Wave6Crowns.FlagAlgebra.flag_psd_sum_of_squares_nonneg
 #print axioms Wave6Crowns.FlagAlgebra.flag_psd_ap3_energy_bound
 #print axioms Wave6Crowns.FlagAlgebra.ap3_goodman_monochromatic_exact
@@ -60,7 +60,7 @@ ZERO custom axioms!).
 #print axioms Wave6Crowns.FlagAlgebra.flag_m8_half_density_supersat
 #print axioms Wave6Crowns.FlagAlgebra.flag_m8_high_density_supersat
 
--- Pillar 4 (R314): Rosa Mixed van der Waerden W(k) & Cameron-Erdős Regularity Bridge
+-- Pillar 4 (R320): Rosa Mixed van der Waerden W(k) & Cameron-Erdős Regularity Bridge
 #print axioms Wave6Crowns.RosaCameronErdos.rosa_hitting_iff_rk_bound
 #print axioms Wave6Crowns.RosaCameronErdos.rosa_lower_bound_prime
 #print axioms Wave6Crowns.RosaCameronErdos.rosa_cumulative_drift_cost
@@ -76,7 +76,7 @@ ZERO custom axioms!).
 #print axioms Wave6Crowns.RosaCameronErdos.cameron_erdos_dyadic_regularity_bridge
 #print axioms Wave6Crowns.RosaCameronErdos.cameron_erdos_k3_exact_table
 
--- Pillar 5 (R315): Korsky Harmonic Duality, Yao Zhi Energy/BSG & Cushman-Glidewell Rudin
+-- Pillar 5 (R321): Korsky Harmonic Duality, Yao Zhi Energy/BSG & Cushman-Glidewell Rudin
 #print axioms Wave6Crowns.KorskyZhiRudin.korsky_divisor_reciprocal_duality
 #print axioms Wave6Crowns.KorskyZhiRudin.korsky_parametric_family
 #print axioms Wave6Crowns.KorskyZhiRudin.korsky_complete_parametrization

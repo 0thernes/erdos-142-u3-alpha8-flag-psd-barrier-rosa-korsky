@@ -5,7 +5,7 @@ import Wave6Crowns
 /-!
 # `Challenge.lean` — Standalone Specification Targets for Wave-6 Sovereign Suite (`0TH-2026-098`)
 
-Defines 15 canonical target propositions spanning all five Wave-6 pillars (`R311–R315`),
+Defines 15 canonical target propositions spanning all five Wave-6 pillars (`R317–R321`),
 independently discharged with zero `sorry` and zero custom axioms in `Solution.lean`.
 -/
 

@@ -6,14 +6,14 @@ Every declaration in `Wave6Crowns` and `Challenge.lean` / `Solution.lean` was au
 
 | Control Lemma | Pillar | What It Proves Against Vacuity / Loopholes | Axioms |
 |---|---|---|---|
-| `control1_quarticNorm_isotropic_mod3` | R311 | Shows $p \equiv 1 \pmod 4$ is essential: at $p = 3$, $r = 2$ is non-square yet $u = (2,1,1,0) \not\equiv 0$ satisfies $N_4(u) = 18 \equiv 0 \pmod 3$. | `[propext]` |
-| `control2_b5_p5_m7_nonvacuous` | R311 | Witness $(p,m,i_{\mathrm{rt}},r) = (5, 7, 2, 2)$ satisfies every hypothesis of `b5_alpha8_asymptotic_regime` (`124 * 9^7 ≤ 5^14`). | `[propext, Classical.choice, Quot.sound]` |
-| `control3_increment_schema_contrast` | R312 | Concrete unamortized schemas (Kelley–Meka $a=11, b=1$ and Raghavan $a=5, b=1$, both blocked) vs. amortized schema ($a=1, b=1$, permitted), proving both branches of `behrend_exponent_requires_amortization` are inhabited. | `[propext, Quot.sound]` |
-| `control4_flag_m5_cap_exact_sharpness` | R313 | Certifies that `flag_m5_universal_cap_bound` ($8\lvert A\rvert \le 3N+5$) gives the exact sharp cyclic cap sizes $r_3(\mathbb{Z}/5\mathbb{Z}) \le 2$, $r_3(\mathbb{Z}/7\mathbb{Z}) \le 3$, and $r_3(\mathbb{Z}/11\mathbb{Z}) \le 4$ (ruling out sizes $3,4,5$ respectively). | `[]` (zero axioms!) |
-| `control5_rosa_composite_strict_gap` | R314 | Proves strict composite gaps $W(4) = 12 < 13 = 4 \cdot 3 + 1$ and $W(6) = 28 < 31 = 6 \cdot 5 + 1$, separating composites from the prime law $W(p) = p(p-1)+1$. | `[propext, Classical.choice, Quot.sound]` |
-| `control6_rosa_drift_witness_k4` | R314 | Concrete hitting set $H = [1, 5, 8]$ on $[1..11]$ with $\operatorname{posDrift}_3([1,5,8]) = 1$ plus non-vacuous $k=4$ hitting-set existence via `rosa_lower_bound_prime_plus_one`. | `[propext, Classical.choice, Quot.sound]` |
-| `control7_korsky_witness_vs_pow2` | R315 | Contrasts minimal harmonic triple $(2,3,6)$ against power-of-2 impossibility $(1,2,4)$, verifying `IsHarmonicTriple` is neither vacuous nor universal. | `[propext, Classical.choice, Quot.sound]` |
-| `control8_zhi_strict_and_rudin_min` | R315 | Demonstrates strict inequality in Zhi log-convexity and verifies the minimal coprime 3-AP of squares $(1^2, 5^2, 7^2)$ with $24 \mid 24$. | `[]` (zero axioms!) |
+| `control1_quarticNorm_isotropic_mod3` | R317 | Shows $p \equiv 1 \pmod 4$ is essential: at $p = 3$, $r = 2$ is non-square yet $u = (2,1,1,0) \not\equiv 0$ satisfies $N_4(u) = 18 \equiv 0 \pmod 3$. | `[propext]` |
+| `control2_b5_p5_m7_nonvacuous` | R317 | Witness $(p,m,i_{\mathrm{rt}},r) = (5, 7, 2, 2)$ satisfies every hypothesis of `b5_alpha8_asymptotic_regime` (`124 * 9^7 ≤ 5^14`). | `[propext, Classical.choice, Quot.sound]` |
+| `control3_increment_schema_contrast` | R318 | Concrete unamortized schemas (Kelley–Meka $a=11, b=1$ and Raghavan $a=5, b=1$, both blocked) vs. amortized schema ($a=1, b=1$, permitted), proving both branches of `behrend_exponent_requires_amortization` are inhabited. | `[propext, Quot.sound]` |
+| `control4_flag_m5_cap_exact_sharpness` | R319 | Certifies that `flag_m5_universal_cap_bound` ($8\lvert A\rvert \le 3N+5$) gives the exact sharp cyclic cap sizes $r_3(\mathbb{Z}/5\mathbb{Z}) \le 2$, $r_3(\mathbb{Z}/7\mathbb{Z}) \le 3$, and $r_3(\mathbb{Z}/11\mathbb{Z}) \le 4$ (ruling out sizes $3,4,5$ respectively). | `[]` (zero axioms!) |
+| `control5_rosa_composite_strict_gap` | R320 | Proves strict composite gaps $W(4) = 12 < 13 = 4 \cdot 3 + 1$ and $W(6) = 28 < 31 = 6 \cdot 5 + 1$, separating composites from the prime law $W(p) = p(p-1)+1$. | `[propext, Classical.choice, Quot.sound]` |
+| `control6_rosa_drift_witness_k4` | R320 | Concrete hitting set $H = [1, 5, 8]$ on $[1..11]$ with $\operatorname{posDrift}_3([1,5,8]) = 1$ plus non-vacuous $k=4$ hitting-set existence via `rosa_lower_bound_prime_plus_one`. | `[propext, Classical.choice, Quot.sound]` |
+| `control7_korsky_witness_vs_pow2` | R321 | Contrasts minimal harmonic triple $(2,3,6)$ against power-of-2 impossibility $(1,2,4)$, verifying `IsHarmonicTriple` is neither vacuous nor universal. | `[propext, Classical.choice, Quot.sound]` |
+| `control8_zhi_strict_and_rudin_min` | R321 | Demonstrates strict inequality in Zhi log-convexity and verifies the minimal coprime 3-AP of squares $(1^2, 5^2, 7^2)$ with $24 \mid 24$. | `[]` (zero axioms!) |
 
 ## 2. Line-by-Line Fidelity Map (`Challenge.lean` → Mathematical Statement)
 

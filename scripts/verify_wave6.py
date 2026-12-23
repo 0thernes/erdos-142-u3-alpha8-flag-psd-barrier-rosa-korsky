@@ -345,15 +345,15 @@ def main() -> int:
 
     if not tamper_mode:
         verify_pillar1(False)
-        print("[PASS] Pillar 1 (R311): B_5(p, m) U^3-uniform alpha^8 + Hankel + FpKernelDuality")
+        print("[PASS] Pillar 1 (R317): B_5(p, m) U^3-uniform alpha^8 + Hankel + FpKernelDuality")
         verify_pillar2(False)
-        print("[PASS] Pillar 2 (R312): Simultaneous Fekete-Behrend oscillation + rank-loss barrier")
+        print("[PASS] Pillar 2 (R318): Simultaneous Fekete-Behrend oscillation + rank-loss barrier")
         verify_pillar3(False)
-        print("[PASS] Pillar 3 (R313): Flag Algebra PSD duals + Goodman + Schur [1..11]")
+        print("[PASS] Pillar 3 (R319): Flag Algebra PSD duals + Goodman + Schur [1..11]")
         verify_pillar4(False)
-        print("[PASS] Pillar 4 (R314): Rosa W(p)=p(p-1)+1, W(p+1)>=p^2+3, W(4)=12, W(6)=28, Cameron-Erdos")
+        print("[PASS] Pillar 4 (R320): Rosa W(p)=p(p-1)+1, W(p+1)>=p^2+3, W(4)=12, W(6)=28, Cameron-Erdos")
         verify_pillar5(False)
-        print("[PASS] Pillar 5 (R315): Korsky harmonic duality, Yao Zhi Holder/BSG, Rudin 24|d & sqrt(8/3)")
+        print("[PASS] Pillar 5 (R321): Korsky harmonic duality, Yao Zhi Holder/BSG, Rudin 24|d & sqrt(8/3)")
         print("ALL 5 WAVE-6 PILLARS VERIFIED (ZERO FLOAT, EXACT INTEGER ARITHMETIC).")
         return 0
 

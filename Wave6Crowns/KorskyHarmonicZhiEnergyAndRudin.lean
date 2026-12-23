@@ -3,7 +3,7 @@ import Wave6Crowns.FpKernelDuality
 import Wave6Crowns.AdditiveFlagAlgebraPSD
 
 /-!
-# Pillar 5 (`R315`): Korsky Harmonic-Triple Duality, Yao Zhi Fractional-Energy Interpolation, Persistent-Subset BSG & Cushman–Glidewell Rudin Squares-in-AP
+# Pillar 5 (`R321`): Korsky Harmonic-Triple Duality, Yao Zhi Fractional-Energy Interpolation, Persistent-Subset BSG & Cushman–Glidewell Rudin Squares-in-AP
 
 This module formalizes and proves three 2026 frontier clusters in additive combinatorics
 with ZERO Mathlib, ZERO `sorry`, ZERO `native_decide`, and zero custom axioms:

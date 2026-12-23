@@ -2,7 +2,7 @@ import Wave6Crowns.FpCore
 import Wave6Crowns.FpKernelDuality
 
 /-!
-# Pillar 4 (`R314`): Rosa's Mixed van der Waerden Hole-Hitting Threshold `W(k)` & Cameron–Erdős Regularity Bridge
+# Pillar 4 (`R320`): Rosa's Mixed van der Waerden Hole-Hitting Threshold `W(k)` & Cameron–Erdős Regularity Bridge
 
 This module establishes a complete, zero-Mathlib, choice-free theory of David Rosa's
 mixed van der Waerden / hole-hitting threshold
