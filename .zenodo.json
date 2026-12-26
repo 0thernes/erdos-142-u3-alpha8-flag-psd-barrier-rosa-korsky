@@ -1,0 +1,37 @@
+{
+  "title": "Simultaneous All-5-Pattern alpha^8 Anisotropic Varieties, Natural-Density Barriers, Exact Integer Flag-Algebra PSD Duals, Mixed Van der Waerden / Cameron-Erdos Structure, and Korsky-Zhi-Rudin Theorems in Zero-Mathlib Lean 4",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-23",
+  "version": "1.0.0",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, Washington, USA",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "description": "Zero-Mathlib, zero-floating-point Lean 4.36.0 formalization (12 Lean files, 10,256 lines, 286 theorems/lemmas, 94/94 audited declarations strictly within [propext, Classical.choice, Quot.sound] with 21/94 strictly choice-free and 4/94 zero-axiom, Ubuntu CI #51412599280 GREEN passing lake build, 94/94 axiom audit, leanchecker --fresh Wave6Crowns & Solution, live Lean kernel tamper rejection, 21/21 sha256sum -c CHECKSUMS.sha256, and AST zero-float Python oracle + 5/5 tamper tests, DigiCert RFC 3161 TSA 0e3895aa, 9-page 0-warning 0.00-pt AMS-LaTeX monograph) across five zero-overlap Wave-6 pillars surrounding Erdos Problem #142 (R317-R321): (1) universal all-(k,n) finite-field Gaussian-elimination kernel duality p^k|ker M|=p^n|ker M^T|, exact four-class Hankel bilinear slice spectrum (p^2(2p-1), 3p^2-2p, <=(2p-1)^2, p^4), simultaneous all-5-pattern alpha^8 suppression on the anisotropic quartic-norm variety B_5(p,m) subset F_p^(3m+4) (p^8 #Lambda(B_5) <= 4|G|^2 whenever (p^3-1)(2p-1)^m <= p^(2m), three powers below random alpha^5, upgrading 0TH-2026-092/R281's 4-point alpha^6), direct-product scaling to arbitrarily small alpha = p^(-t), and pure-kernel brute-force certification at B_5(5,1) (|B_5(5,1)|=10,045, #5AP=11,785, 165.73x below random 5^9, permanent cofactor count 489); (2) exact Fekete subadditive/monotone/1-Lipschitz/16-supermultiplicative dyadic envelopes, simultaneous Fekete-Behrend-Kelley-Meka oscillation barrier (all b >= 3, b = 12), and choice-free unamortized density-increment rank-loss barrier forcing a+b <= 2 to reach Behrend's exponent 1/2; (3) exact-integer additive flag-algebra PSD sum-of-squares engine on FinAbGroup N, Goodman monochromatic 3-AP & Schur group identities, 0-axiom interval-[1..11] Schur violation (8/55 < 1/4), and seven pair-weighted flag-algebra supersaturation & sharp universal cap duals at m=5 and m=8; (4) universal cumulative drift-cost inequality m <= 2 posDrift_p(S) + 2g for ALL m >= 1, exact prime Rosa mixed van der Waerden classification W(p) = p(p-1)+1 (all prime p), W(p+1) >= p^2+3 (all odd prime p >= 3), pure-kernel exact composites W(4)=12 and W(6)=28, and Cameron-Erdos hereditary bridge with exact pure-kernel F_3(1..8) = 2,4,7,13,23,40,65,106 (106 < 13^2); and (5) Korsky harmonic divisor-reciprocal duality, complete parametrization, prohibitions on 3 powers of 2 & 3 primes, exact h_harm(5,6,10,12,15,18)=(5,5,9,11,13,15), Zhi cleared Holder energy interpolation E_(a+u)^(u+v) <= E_a^v E_(a+u+v)^u, persistent BSG hereditary core + Z/17Z witness, and Rudin 24|(y^2-x^2) & universal sqrt(8/3) squares-in-AP lower-bound family (2M squares in 1+24i of length M(3M-1)/2+1). AI-assisted independent research; not externally peer reviewed.",
+  "keywords": [
+    "Erdős Problem #142",
+    "progression-free sets",
+    "additive combinatorics",
+    "Lean 4",
+    "formal verification",
+    "0thernes 0TH-2026-098"
+  ],
+  "notes": "Master Research Archive ID: 0TH-2026-098 (https://github.com/0thernes/0thernes-research-archive). Independent research preprint; not externally peer reviewed; AI-assisted under human direction.",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/0thernes/erdos-142-u3-alpha8-flag-psd-barrier-rosa-korsky/releases/tag/v1.0.0",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://archive.softwareheritage.org/swh:1:snp:dfb3e14346ef29a80fcffc5b01a6e59aab0cc62f",
+      "relation": "isIdenticalTo",
+      "resource_type": "software"
+    }
+  ]
+}
